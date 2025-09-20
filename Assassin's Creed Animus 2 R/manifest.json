@@ -1,0 +1,148 @@
+{
+    "name": "ASSASSIN'S CREED: ANIMUS 2 R",
+    "description": "TRYING TO BRING ANIMUS TO GX.",
+    "developer": {
+        "name": "hp"
+    },
+    "icons": {
+        "512": "icon_512.png"
+    },
+    "manifest_version": 3,
+    "mod": {
+        "license": "license.txt",
+        "payload": {
+            "background_music": [
+                "music/track_1 animus_2.03_pause_menu.mp3",
+                "music/track_2 assassins_creed_theme.wav",
+                "music/track_3 ezios_family_violin.wav"
+            ],
+            "browser_sounds": {
+                "CLICK": [
+                    "sound/Assassins_creed press_button.mp3"
+                ],
+                "FEATURE_SWITCH_OFF": [
+                    "sound/feature_switch_off assassins_signal_bar_full.wav"
+                ],
+                "FEATURE_SWITCH_ON": [
+                    "sound/feature_switch_on call_assassins.wav"
+                ],
+                "HOVER": [
+                    "sound/hover.mp3"
+                ],
+                "HOVER_UP": [
+                    "sound/hover.mp3"
+                ],
+                "IMPORTANT_CLICK": [
+                    "sound/important_click.mp3"
+                ],
+                "LEVEL_UPGRADE": [
+                    "sound/level_upgrade.mp3"
+                ],
+                "LIMITER_OFF": [
+                    "sound/limiter_off enter_passcode.wav"
+                ],
+                "LIMITER_ON": [
+                    "sound/limiter_on warning_restricted_area.wav"
+                ],
+                "SWITCH_TOGGLE": [
+                    "sound/switch glitches.wav"
+                ],
+                "TAB_CLOSE": [
+                    "sound/close_tab haystack.wav"
+                ],
+                "TAB_INSERT": [
+                    "sound/new_tab leap_of_faith.wav"
+                ],
+                "TAB_SLASH": [
+                    "sound/tab_slash.mp3"
+                ]
+            },
+            "keyboard_sounds": {
+                "TYPING_BACKSPACE": [
+                    "keyboard/backspace blending.wav"
+                ],
+                "TYPING_ENTER": [
+                    "keyboard/enter assassination.wav"
+                ],
+                "TYPING_LETTER": [
+                    "keyboard/letter_1.wav",
+                    "keyboard/letter_2.wav",
+                    "keyboard/letter_3.wav"
+                ],
+                "TYPING_SPACE": [
+                    "keyboard/space lure_whistle 1.wav",
+                    "keyboard/space lure_whistle 2.wav",
+                    "keyboard/space lure_whistle 3.wav"
+                ]
+            },
+            "page_styles": [
+                {
+                    "css": [
+                        "webmodding/opera.css",
+                        "webmodding/chatgpt.css",
+                        "webmodding/main.theme.css",
+                        "webmodding/changecolors.css",
+                        "webmodding/youtube.css"
+                    ],
+                    "matches": [
+                        "*://chatgpt.com/*",
+                        "https://*.opera.com/*",
+                        "https://*.discord.com/*",
+                        "https://*.youtube.com/*"
+                    ]
+                }
+            ],
+            "shaders": {
+                "Weather": {
+                    "path": "shader/weather.txt",
+                    "animation": {
+                        "duration": 60,
+                        "steps": 3600
+                    }
+                }
+            },
+            "theme": {
+                "dark": {
+                    "gx_accent": {
+                        "h": 180,
+                        "s": 17,
+                        "l": 38
+                    },
+                    "gx_secondary_base": {
+                        "h": 0,
+                        "s": 0,
+                        "l": 0
+                    }
+                },
+                "light": {
+                    "gx_accent": {
+                        "h": 7,
+                        "s": 100,
+                        "l": 22
+                    },
+                    "gx_secondary_base": {
+                        "h": 0,
+                        "s": 0,
+                        "l": 80
+                    }
+                }
+            },
+            "wallpaper": {
+                "dark": {
+                    "image": "wallpaper/black_room.webm",
+                    "first_frame": "wallpaper/black_room.jpg",
+                    "text_color": "#FFFFFF",
+                    "text_shadow": "#700D00"
+                },
+                "light": {
+                    "image": "wallpaper/ACII-Grid and DNA Extend.webm",
+                    "first_frame": "wallpaper/first_frame.jpg",
+                    "text_color": "#730D00",
+                    "text_shadow": "#2D0801"
+                }
+            }
+        },
+        "schema_version": 1
+    },
+    "version": "1.15.2"
+}

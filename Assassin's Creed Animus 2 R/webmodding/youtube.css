@@ -1,0 +1,514 @@
+﻿/* ----------------------------------------------
+   youtube.css (Opera GX Mod) - by loveya
+   ---------------------------------------------- */
+
+/* ===== Chipshapes Improvements (Finalized) ===== */
+.ytChipShapeInactive {
+    background-color: transparent !important;
+    border: 1px solid rgb(var(--accent-color-1)) !important;
+    color: rgb(var(--accent-color-1)) !important;
+    transition: all 0.3s ease;
+    border-radius: 18px !important;
+}
+
+    .ytChipShapeInactive:hover {
+        background-color: rgba(var(--accent-color-1), 0.1) !important;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 6px rgba(var(--accent-color-1), 0.15);
+    }
+
+.ytChipShapeActive {
+    background-color: rgb(var(--accent-color-1)) !important;
+    color: rgb(var(--fullwhite-font)) !important;
+    font-weight: 600;
+    border: 1px solid transparent !important;
+    box-shadow: 0 0 10px rgba(var(--accent-color-1), 0.3);
+    animation: chipPulse 2s infinite;
+}
+
+@keyframes chipPulse {
+    0% {
+        box-shadow: 0 0 10px rgba(var(--accent-color-1), 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(var(--accent-color-1), 0.5);
+    }
+
+    100% {
+        box-shadow: 0 0 10px rgba(var(--accent-color-1), 0.3);
+    }
+}
+
+/* ===== Left Panel (Finalized) ===== */
+#guide-header.ytd-guide-section-renderer {
+    color: rgb(var(--muted-font)) !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-left: 16px !important;
+}
+
+ytd-guide-entry-renderer {
+    --yt-endpoint-color: rgb(var(--normal-font)) !important;
+    --yt-endpoint-hover-color: rgb(var(--normal-hover-font)) !important;
+    margin: 2px 8px !important;
+    border-radius: 8px !important;
+    transition: background-color 0.2s ease;
+}
+
+    ytd-guide-entry-renderer:hover,
+    ytd-guide-entry-renderer[active] {
+        background: rgba(var(--accent-color-1), 0.1) !important;
+    }
+
+        ytd-guide-entry-renderer[active]::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: rgb(var(--accent-color-1));
+            border-radius: 0 3px 3px 0;
+        }
+
+.guide-icon.ytd-guide-entry-renderer,
+.guide-icon.ytd-mini-guide-entry-renderer {
+    color: rgb(var(--accent-color-1)) !important;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+    .guide-icon.ytd-guide-entry-renderer:hover,
+    .guide-icon.ytd-mini-guide-entry-renderer:hover {
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 4px rgba(var(--accent-color-1), 0.5));
+    }
+
+/* ===== Button Effects (Finalized) ===== */
+.yt-spec-touch-feedback-shape:hover,
+.yt-spec-touch-feedback-shape__fill:hover {
+    background: rgb(var(--accent-color-1)) !important;
+    opacity: 0.2 !important;
+    transform: scale(1.05);
+    transition: all 0.25s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.yt-spec-touch-feedback-shape:active,
+.yt-spec-touch-feedback-shape__fill:active {
+    opacity: 0.1 !important;
+    transform: scale(0.98);
+    transition: all 0.15s ease-out;
+}
+
+
+/* ===== Homepage Thumbnail 3D Tilt + Accent Glow ===== */
+ytd-rich-grid-media a#thumbnail {
+    perspective: 500px; /* set up 3D space */
+    border-radius: 4px !important;
+    box-shadow: 0 0 6px rgba(var(--accent-color-2), 0.6) !important;
+    transition: box-shadow 0.2s ease, filter 0.2s ease !important;
+    transform-style: preserve-3d !important;
+    filter: grayscale(20%) brightness(95%) !important;
+}
+
+    ytd-rich-grid-media a#thumbnail img {
+        transition: transform 0.2s ease, filter 0.2s ease !important;
+        transform-origin: center center !important;
+        display: block !important;
+    }
+
+    ytd-rich-grid-media a#thumbnail:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 0 18px rgba(var(--accent-color-1), 0.85) !important;
+        filter: none !important;
+    }
+
+        ytd-rich-grid-media a#thumbnail:hover img {
+            transform: rotateX(3deg) scale(1.03) !important;
+            filter: none !important;
+        }
+
+
+/* Apply accent color and glow to the YouTube logo icon */
+/* YouTube logo red background → accent-color-1 */
+/* Red rounded rectangle in first <g> */
+#logo yt-icon svg g:nth-of-type(1) path:nth-of-type(1) {
+    fill: rgb(var(--accent-color-1)) !important;
+}
+
+/* White triangle in first <g> */
+#logo yt-icon svg g:nth-of-type(1) path:nth-of-type(2) {
+    fill: rgb(var(--accent-color-2)) !important;
+}
+
+
+/* Initial state: YouTube text uses default color (inherited from YouTube) */
+#logo yt-icon svg g:nth-of-type(2) path {
+    animation: logoTextAccent 1s ease-out 3s forwards;
+}
+
+/* Keyframes to transition to accent color and glow */
+@keyframes logoTextAccent {
+    from {
+        fill: inherit;
+        filter: none;
+    }
+
+    to {
+        fill: rgb(var(--accent-color-1));
+        filter: drop-shadow(0 0 4px rgba(var(--accent-color-1), 0.6));
+    }
+}
+
+
+
+/* Hamburger menu (existing working style) */
+#guide-button yt-icon svg {
+    fill: rgb(var(--accent-color-1)) !important;
+}
+/*comments filter*/
+ytd-comments-header-renderer .yt-icon-shape svg path {
+    fill: rgb(var(--accent-color-1)) !important;
+}
+
+
+/* ===== Notification Icon - Accent Hover Effects ===== */
+/* ===== Safe Notification & Voice Search Styling ===== */
+/* Notification icon (dark mode) */
+.yt-spec-icon-badge-shape--style-overlay .yt-spec-icon-badge-shape__icon,
+/* Notification icon (light mode) */
+.yt-spec-icon-badge-shape.yt-spec-icon-badge-shape--type-notification .yt-spec-icon-badge-shape__icon,
+/* Voice search (dark mode) */
+.yt-spec-button-shape-next--overlay.yt-spec-button-shape-next--text,
+/* Voice search (light mode) */
+.yt-spec-button-shape-next--mono.yt-spec-button-shape-next--text {
+    color: rgb(var(--accent-color-1)) !important;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+    /* Hover states */
+    .yt-spec-icon-badge-shape--style-overlay:hover .yt-spec-icon-badge-shape__icon,
+    .yt-spec-icon-badge-shape.yt-spec-icon-badge-shape--type-notification:hover .yt-spec-icon-badge-shape__icon,
+    .yt-spec-button-shape-next--overlay.yt-spec-button-shape-next--text:hover,
+    .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--text:hover {
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 4px rgba(var(--accent-color-1), 0.5));
+    }
+
+
+/* ===== Sidebar Section Separators (Accent Themed) ===== */
+/* 1. Between collapsible guide sections (except first) */
+ytd-guide-collapsible-section-entry-renderer.ytd-guide-section-renderer:not(:first-child) {
+    border-top: 1px solid rgb(var(--accent-color-1)) !important;
+}
+
+/* 2. Between sidebar section blocks (except last) */
+#sections.ytd-guide-renderer > *.ytd-guide-renderer:not(:last-child) {
+    border-bottom: 1px solid rgb(var(--accent-color-1)) !important;
+}
+
+/* 3. Top border above the guide links (like Settings, Help, etc.) */
+#guide-links-primary.ytd-guide-renderer {
+    border-top: 1px solid rgb(var(--accent-color-1)) !important;
+}
+
+/*separators during video playback page*/
+ytd-exploratory-results-renderer.ytd-item-section-renderer,
+ytd-horizontal-card-list-renderer.ytd-item-section-renderer:not(:first-child), 
+ytd-reel-shelf-renderer.ytd-item-section-renderer, 
+grid-shelf-view-model.ytd-item-section-renderer, 
+ytd-shelf-renderer.ytd-item-section-renderer {
+    border-top: 1px solid rgb(var(--accent-color-1)) !important;
+    border-bottom: 1px solid rgb(var(--accent-color-1)) !important;
+}
+
+
+/* Scrollbars */
+html,
+#guide-inner-content.ytd-app:hover {
+    scrollbar-color: rgb(var(--accent-color-1)) transparent !important;
+}
+
+
+/* ===== Tonal Buttons (Like ChipShapeInactive) ===== */
+.yt-spec-button-shape-next--mono.yt-spec-button-shape-next--tonal,
+.yt-spec-button-shape-next--overlay.yt-spec-button-shape-next--tonal {
+    /* Matching inactive chip style */
+    color: rgb(var(--accent-color-1)) !important;
+    background: transparent !important;
+    border: 1px solid rgb(var(--accent-color-1)) !important;
+    border-radius: 18px !important;
+    transition: all 0.3s ease !important;
+}
+
+    /* Hover effect (matches chip behavior) */
+    .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--tonal:hover {
+        background: rgba(var(--accent-color-1), 0.1) !important;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 6px rgba(var(--accent-color-1), 0.15);
+    }
+
+    /* Active state */
+    .yt-spec-button-shape-next--mono.yt-spec-button-shape-next--tonal:active {
+        transform: translateY(0);
+        box-shadow: none;
+    }
+
+/* ===== Join button Active-Style Buttons (Like ChipShapeActive) ===== */
+.yt-spec-button-shape-next--mono.yt-spec-button-shape-next--filled,
+.yt-spec-button-shape-next--call-to-action.yt-spec-button-shape-next--filled {
+    /* Matching active chip style */
+    color: rgb(var(--accent-color-2)) !important;
+    background: rgb(var(--accent-color-1)) !important;
+    border: 1px solid transparent !important;
+    border-radius: 18px !important;
+    box-shadow: 0 0 10px rgba(var(--accent-color-1), 0.3);
+    animation: chipPulse 2s infinite;
+}
+
+
+/*comment border bottom*/
+#placeholder-area.ytd-comment-simplebox-renderer {
+    border-bottom: 1px solid rgb(var(--accent-color-1)) !important;
+}
+/*underline appear when focused*/
+#input-container.ytd-commentbox {
+    --paper-input-container-underline-color: rgb(var(--accent-color-2)) !important;
+    --paper-input-container-underline-focus-color: rgb(var(--accent-color-1)) !important;
+}
+
+
+/* ===== Left Controls - Icon Accent Styling ===== */
+/* General buttons: play, prev, next, volume */
+.ytp-left-controls button.ytp-button svg path,
+.ytp-left-controls button.ytp-button svg,
+.ytp-bezel-icon svg path {
+    fill: rgb(var(--accent-color-1)) !important;
+    transition: fill 0.3s ease, filter 0.3s ease;
+}
+
+/* Hover effect: accent glow */
+.ytp-left-controls button.ytp-button:hover svg path,
+.ytp-left-controls button.ytp-button:hover svg {
+    fill: rgba(var(--accent-color-1), 0.9) !important;
+    filter: drop-shadow(0 0 4px rgba(var(--accent-color-1), 0.5));
+}
+
+/*time inside player*/
+.ytp-time-contents * {
+    color: rgb(var(--accent-color-1)) !important;
+    text-shadow: 0 0 1px rgb(var(--accent-color-2)), 0 0 2px rgb(var(--accent-color-2)), 0 0 2px rgb(var(--accent-color-2));
+}
+
+/* ===== YouTube Player Buttons (Right Controls) Accent Theming ===== */
+.ytp-right-controls button.ytp-button svg path,
+.ytp-right-controls button.ytp-button svg {
+    fill: rgb(var(--accent-color-1)) !important;
+    transition: fill 0.3s ease, filter 0.3s ease;
+}
+
+/* Optional: glow on hover */
+.ytp-right-controls button.ytp-button:hover svg path,
+.ytp-right-controls button.ytp-button:hover svg {
+    fill: rgba(var(--accent-color-1), 0.9) !important;
+    filter: drop-shadow(0 0 4px rgba(var(--accent-color-1), 0.4));
+}
+
+.ytp-autonav-toggle-button {
+    border: 1px solid rgb(var(--accent-color-1)) !important;
+    border-radius: 14.4px !important;
+    box-shadow: 0 0 6px rgba(var(--accent-color-1), 0.5);
+    transition: box-shadow 0.3s ease;
+}
+    .ytp-autonav-toggle-button:hover {
+        box-shadow: 0 0 12px rgba(var(--accent-color-1), 0.75);
+    }
+
+/* === Fix for Next & Previous Buttons (Anchor-Based) === */
+a.ytp-next-button.ytp-button svg path,
+a.ytp-prev-button.ytp-button svg path {
+    fill: rgb(var(--accent-color-1)) !important;
+    transition: fill 0.3s ease;
+}
+
+a.ytp-next-button.ytp-button:hover svg path,
+a.ytp-prev-button.ytp-button:hover svg path {
+    fill: rgba(var(--accent-color-1), 0.9) !important;
+    filter: drop-shadow(0 0 4px rgba(var(--accent-color-1), 0.4));
+}
+a.ytp-next-button svg,
+a.ytp-prev-button svg {
+    fill: rgb(var(--accent-color-1)) !important;
+}
+
+
+.ytp-volume-slider-handle {
+    background-color: rgb(var(--accent-color-1)) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 0 6px rgba(var(--accent-color-1), 0.6);
+}
+.ytp-volume-slider-handle::before {
+    background-color: rgb(var(--accent-color-1)) !important;
+}
+
+/* ===== Video Player Progress Bar ===== */
+/* Buffered progress */
+.ytp-buffer {
+    background: rgba(var(--accent-color-1), 0.2) !important;
+    border-radius: 3px !important;
+}
+
+/* Played progress */
+.ytp-play-progress {
+    background: rgb(var(--accent-color-1)) !important;
+    border-radius: 3px !important;
+    box-shadow: 0 0 6px rgba(var(--accent-color-1), 0.5);
+}
+
+/* Scrubber handle */
+.ytp-scrubber-button {
+    background: rgb(var(--accent-color-1)) !important;
+    transform: scale(1.3);
+    transition: transform 0.1s ease;
+}
+
+/* Hover effects */
+.ytp-progress-bar:hover .ytp-play-progress {
+    box-shadow: 0 0 10px rgba(var(--accent-color-1), 0.7);
+}
+
+.ytp-progress-bar:hover .ytp-scrubber-button {
+    transform: scale(1.5);
+    filter: drop-shadow(0 0 4px rgba(var(--accent-color-1), 0.8));
+}
+
+/* Time tooltip */
+.ytp-tooltip-text {
+    border: 1px solid rgb(var(--accent-color-1)) !important;
+}
+
+/* Chapter markers */
+.ytp-chapter-hover-container {
+    border-left: 3px solid rgba(var(--accent-color-1), 0.7) !important;
+    box-sizing: border-box !important;
+}
+
+
+/* ===== Search Input Box ===== */
+.ytSearchboxComponentInputBox {
+    background-color: rgba(var(--accent-color-1), 0.08) !important;
+    border: 1px solid rgba(var(--accent-color-1), 0.5) !important;
+    border-right: none !important;
+    border-radius: 20px 0 0 20px !important;
+    transition: border 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .ytSearchboxComponentInputBox:hover {
+        border-color: rgb(var(--accent-color-1)) !important;
+        box-shadow: 0 0 8px rgba(var(--accent-color-1), 0.3) !important;
+    }
+
+    .ytSearchboxComponentInputBox:focus-within {
+        background-color: rgba(var(--accent-color-1), 0.1) !important;
+        border-color: rgb(var(--accent-color-1)) !important;
+        box-shadow: 0 0 8px rgba(var(--accent-color-1), 0.5);
+    }
+
+/* Search button */
+.ytSearchboxComponentSearchButton {
+    border: 1px solid rgb(var(--accent-color-1)) !important;
+    border-radius: 0 20px 20px 0 !important;
+    transition: all 0.3s ease;
+}
+
+    .ytSearchboxComponentSearchButton:hover {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 4px rgba(var(--accent-color-1), 0.5));
+    }
+
+    .ytSearchboxComponentSearchButton:active {
+        transform: scale(0.95);
+    }
+
+    /* Search button icon */
+    .ytSearchboxComponentSearchButton yt-icon {
+        color: rgb(var(--accent-color-1)) !important;
+    }
+
+/* Clear search button (X icon) */
+.ytSuggestionComponentRemoveLinkClearButton {
+    color: rgb(var(--accent-color-1)) !important;
+    transition: all 0.2s ease;
+}
+
+    .ytSuggestionComponentRemoveLinkClearButton:hover {
+        color: rgb(var(--accent-color-2)) !important;
+        transform: scale(1.1);
+    }
+
+
+/* Accent border and glow on entire post container */
+ytd-post-renderer {
+    border: 1px solid rgb(var(--accent-color-1)) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 0 6px rgba(var(--accent-color-1), 0.3);
+    padding: 12px;
+    margin-bottom: 16px;
+    transition: box-shadow 0.3s ease;
+    background-color: rgba(var(--accent-color-1), 0.08) !important;
+}
+
+    ytd-post-renderer:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 18px rgba(var(--accent-color-1), 0.85);
+        filter: drop-shadow(0 0 4px rgba(var(--accent-color-1), 0.5));
+    }
+
+
+/* ===== Universal Avatar Styling ===== */
+ytd-video-owner-renderer img#img.style-scope.yt-img-shadow,
+tp-yt-paper-item.ytd-guide-entry-renderer img#img.style-scope.yt-img-shadow,
+#avatar-btn img#img.style-scope.yt-img-shadow {
+    border: 1px solid rgb(var(--accent-color-1)) !important;
+    border-radius: 50% !important;
+    transition: all 0.3s ease;
+    display: block !important;
+    box-sizing: border-box !important;
+    object-fit: cover !important;
+}
+
+#avatar-btn img#img.style-scope.yt-img-shadow:hover {
+    border-color: rgb(var(--accent-color-2)) !important;
+    transform: scale(1.05);
+    box-shadow: 0 0 12px rgba(var(--accent-color-1), 0.6);
+}
+
+/* Fix for avatar containers */
+yt-img-shadow.yt-img-shadow {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+}
+
+/*Fix for Fullscreen slowdown*/
+:fullscreen ytd-app *,
+:-webkit-full-screen ytd-app * {
+    box-shadow: none !important;
+    filter: none !important;
+    animation: none !important;
+}
+
+/* ===== Live Chat Styling (Accent Minimal) ===== */
+
+/* Chat container header (top bar) */
+yt-live-chat-header-renderer {
+    border-bottom: 1px solid rgba(var(--accent-color-1), 0.4) !important;
+}
+
+ytd-live-chat-frame:not([no-border]) {
+    border: 1px solid rgba(var(--accent-color-1), 0.4) !important;
+    border-radius: 6px !important;
+}
+
